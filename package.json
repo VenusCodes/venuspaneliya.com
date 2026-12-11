@@ -5,7 +5,8 @@
   "scripts": {
     "build": "node build/build.mjs",
     "serve": "npx --yes serve dist -l 4000",
-    "cms": "npx --yes decap-server"
+    "cms": "npx --yes decap-server",
+    "research:pack": "node tools/research-pack.mjs"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",

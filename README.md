@@ -62,3 +62,12 @@ Project screenshots carry the venuspaneliya.com border (logo, project, result, e
 ## Not published on purpose
 
 No hourly rate or retainer fee: every engagement is quoted after the call.
+
+## Private research (/research/)
+
+`/research/` holds private market research (pages and PDFs). It is password protected on Netlify; nothing about it is public.
+
+- **Gate:** `netlify/edge-functions/research-gate.js` runs on `/research` and `/research/*`. One correct password sets a signed, HttpOnly cookie that lasts 24 hours from sign-in; then it asks again. `/research/logout` signs out. Pages are sent with `noindex` and `no-store`, and `robots.txt` disallows `/research/`. Nothing under it is in the sitemap or llms files.
+- **Files:** the plain files live in `research/` on your computer only (git-ignored). The repo is public, so only an encrypted copy is committed: `private/research.bundle` (AES-256-GCM). The build decrypts it into `dist/research/` on Netlify only; on any other host, or without the key, the research pages are left out.
+- **Netlify environment variables** (Site configuration > Environment variables, all scopes): `RESEARCH_ACCESS` (the password) and `RESEARCH_CHAVI` (64 hex characters). Changing either signs everyone out. Never commit either value.
+- **Update the research:** replace the files in `research/`, run `RESEARCH_CHAVI=<key> npm run research:pack`, commit `private/research.bundle` and push.
