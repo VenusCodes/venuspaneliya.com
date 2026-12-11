@@ -1,3 +1,6 @@
 node_modules/
 dist/
 .DS_Store
+
+# Research hub source (plain files). Only the encrypted bundle in private/ is committed.
+/research/
