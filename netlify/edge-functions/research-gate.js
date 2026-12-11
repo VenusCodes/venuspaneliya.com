@@ -15,7 +15,8 @@ const env = (k) => (globalThis.Netlify?.env?.get(k)) ?? Deno.env.get(k) ?? '';
 const b64url = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 
 async function hmac(msg) {
-  const key = await crypto.subtle.importKey('raw', enc.encode('vp-research:' + env('RESEARCH_CHAVI')), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const pwHex = Array.from(await sha(env('RESEARCH_ACCESS')), (b) => b.toString(16).padStart(2, '0')).join('');
+  const key = await crypto.subtle.importKey('raw', enc.encode('vp-research:' + env('RESEARCH_CHAVI') + ':' + pwHex),{ name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   return b64url(await crypto.subtle.sign('HMAC', key, enc.encode(msg)));
 }
 async function sha(s) { return new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(s))); }
